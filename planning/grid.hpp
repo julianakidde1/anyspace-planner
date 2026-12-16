@@ -32,6 +32,24 @@ namespace planning {
             }
 
         }
+
+        void fill_rect(int x0, int y0, int x1, int y1, uint8_t mask){ // filling the cells with masks that form a rectangular shape
+            for (int i = y0; i <= y1; i++){
+                for (int j = x0; j<= x1; j++){
+                    add (j, i, mask);
+                }
+            }
+        }
+        void border(uint8_t mask){ // adds obstacles to only the cells on the border of the grid
+            for (int i = 0; i <= width; i++) {
+                add (i, 0, mask);
+                add (i, height - 1, mask);
+            }
+            for (int j = 0; j <= height; j++) {
+                add (0, j, mask);
+                add (width -1, j, mask);
+            }
+        }
         
     private:
         size_t index(int cx , int cy) const{
