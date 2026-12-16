@@ -9,12 +9,16 @@ namespace planning {
 
     namespace layer {
         constexpr uint8_t kNone = 0; // no layers set, so the cell is empty and the mask blocks nothing.
+        constexpr uint8_t kWall = 1 << 0; // 0000 0001 , long low walls (1.4m tall)
+        constexpr uint8_t kPillar = 1 << 1; // 0000 0010 , posts and border (2.2m tall)
+        constexpr uint8_t kBlocksRobot = kWall | kPillar; // "bitwise or" operator = 0000 0011 (either of them blocks the robot)
+
     } // namespace layer
 
     class OccupancyGrid {
     public: 
         OccupancyGrid () = default;
-        OccupancyGrid (int width_, int height_, double cell_size_): width(width_), height(height_), cell_size(cell_size_), cells (static_cast<size_t>(width) * height, layer::kNone) {}; //allocates width*height cells, all starting empty (kNone)
+        OccupancyGrid (int width_, int height_, double cell_size_): width(width_), height(height_), cell_size(cell_size_), cells (static_cast<size_t>(width) * height, layer::kNone) {}; //creates empty cells: cells(count, value)
         
         bool in_bounds(int cx , int cy) const{
             return cx >=0 && cy  >=0 && cx < width && cy < height;  
@@ -22,7 +26,7 @@ namespace planning {
         
     private:
         size_t index(int cx , int cy) const{
-            return static_cast<size_t>(cy) * width + cx; // turns 2D cell coordinates into a 1d position to be stored.
+            return static_cast<size_t>(cy) * width + cx; // index = row * (cells per row) + column
         }
 
         int width = 0 , height = 0; 
