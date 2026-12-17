@@ -50,6 +50,9 @@ namespace planning {
                 add (width -1, j, mask);
             }
         }
+
+        int get_width() const{return width;};
+        int get_height() const{return height;};
         
     private:
         size_t index(int cx , int cy) const{
