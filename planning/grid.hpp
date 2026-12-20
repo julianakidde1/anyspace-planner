@@ -8,10 +8,12 @@
 namespace planning {
 
     namespace layer {
-        constexpr uint8_t kNone = 0; // no layers set, so the cell is empty and the mask blocks nothing.
+        constexpr uint8_t kNone = 0; // no layers set, so the cell is empty
+        constexpr uint8_t kAll = 0xFF; // 1111 1111: a cell blocked by every possible layer
         constexpr uint8_t kWall = 1 << 0; // 0000 0001 , long low walls (1.4m tall)
         constexpr uint8_t kPillar = 1 << 1; // 0000 0010 , posts and border (2.2m tall)
         constexpr uint8_t kBlocksRobot = kWall | kPillar; // "bitwise or" operator = 0000 0011 (either of them blocks the robot)
+        
 
     } // namespace layer
 
@@ -53,7 +55,13 @@ namespace planning {
 
         int get_width() const{return width;};
         int get_height() const{return height;};
-        
+
+        double get_cell_size() const {return cell_size;}
+
+        uint8_t layers_at(int cx, int cy) const {
+            if (!in_bounds(cx, cy)) return layer::kAll; // outside the map blocks all
+            return cells [index(cx, cy)];
+        }
     private:
         size_t index(int cx , int cy) const{
             return static_cast<size_t>(cy) * width + cx; // index = row * (cells per row) + column
