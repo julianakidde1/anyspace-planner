@@ -20,17 +20,17 @@ namespace planning::models{
 
         double participation() const {
             double total =  patient_work + robot_work;
-            if (total <= 1e-9) { return 0.0; } // 1e-9 (sci notation) = 0.0000000001
-            return patient_work /total;
+            if (total <= 1e-9) { return 0.0; } // 1e-9 (sci notation) = 0.000000001
+            return patient_work / total;
         }
 
 
     }; 
 
-    struct EndpointState { //skeleton
+    struct EndpointState { //stand-in
         Vector2d position{}, velocity{}, acceleration{};
     };
-    struct RehabStepOutput { //skeleton
+    struct RehabStepOutput { //stand-in
         Vector2d patient_force{}, robot_force{}, reference{}, reference_velocity{}; 
         double normal_error = 0.0;
 
@@ -38,8 +38,8 @@ namespace planning::models{
 
     class TrialRecorder { 
     public: 
-        void begin (Vector2d start, Vector2d target){} 
-        void tick (const EndpointState& endpoint, const RehabStepOutput& step_output, double dt){} 
+        void begin(Vector2d start, Vector2d target){} 
+        void tick(const EndpointState& endpoint, const RehabStepOutput& step_output, double dt){} 
         TrialMetrics finish(Vector2d final_position){
             return TrialMetrics {};
         }
